@@ -51,3 +51,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published site assets
+        run: node scripts/verify-pages.mjs
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
